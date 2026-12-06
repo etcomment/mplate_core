@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-06
+
+### Added
+
+- New `timeline:milestones` template (aliases `@milestones`, `@jalons`, `@milestone-chart`): stacked milestone cards above a horizontal time axis with an upward Y-axis arrow (`y` optional label), defaulting to all 12 months with automatic FR/EN detection and persistent empty periods.
+- Visual `current` column and card highlight on `timeline:milestones` (shaded column band, dashed centre guide, highlighted X-axis dot/period pill, and bold active card border).
+- `sizing` setting on `timeline:milestones` (`sizing fixed` vs `sizing auto`, placed before `periods`): uniform card height automatically matching the tallest milestone card when `fixed`.
+- Smart date-to-period matching (`15 Jan`, `2027-01-28`, `12/03`, FR/EN months and quarters) with code badges (`label:`), `date:` labels, `icon:` support and semantic status flags (`done`, `current`, `risk`, `late`).
+- Optional `defaultWidth` on `IdentityCard` (`1600 px` for `timeline:milestones`).
+- Studio properties panel: expose `label:` editing on `timeline:milestones`, and write fill colour (`#hex`) and status flags (`done`, `current`, `risk`, `late`, etc.) directly into the DSL line.
+
+### Fixed
+
+- Studio canvas: distortion-free direct box resizing for rectangular card elements (`timeline:milestones`, `org:tree`, etc.) and aspect-ratio-preserving counter-scaling for text and icons on other resized shapes.
+
 ## [0.1.3] - 2026-11-27
 
 ### Added
