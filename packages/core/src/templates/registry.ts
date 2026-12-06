@@ -21,6 +21,7 @@ import { pyramidLayers } from './pyramid/layers.js'
 import { stackLayers } from './stack/layers.js'
 import { timelineAxis } from './timeline/axis.js'
 import { timelineGantt } from './timeline/gantt.js'
+import { timelineMilestones } from './timeline/milestones.js'
 import { timelineSwimlanes } from './timeline/swimlanes.js'
 import { timelineVertical } from './timeline/vertical.js'
 import type { TemplateDefinition } from './types.js'
@@ -35,6 +36,7 @@ export const BUILT_IN_TEMPLATES: TemplateDefinition[] = [
   timelineVertical,
   timelineSwimlanes,
   timelineGantt,
+  timelineMilestones,
   funnelStack,
   funnelBars,
   pyramidLayers,

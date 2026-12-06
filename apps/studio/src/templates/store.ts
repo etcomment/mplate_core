@@ -163,7 +163,7 @@ export const useTemplateStore = create<TemplateStore>((set, get) => {
       const card = describeTemplate(id)
       if (!card) return
       set({ ...EMPTY_ADJUSTMENTS, result: null, isTemplateHidden: false })
-      rerender(card.example)
+      rerender(card.example, { templateWidth: card.defaultWidth ?? DEFAULT_TEMPLATE_WIDTH })
     },
 
     loadDocument: (source, options = {}) => {

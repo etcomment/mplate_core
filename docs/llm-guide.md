@@ -220,6 +220,37 @@ Example:
   task "Go live" from:Jun milestone
 ```
 
+## Milestone stack — `timeline:milestones`
+
+Stacked milestone cards above a horizontal time axis with an upward Y arrow, like a histogram of deliverables per period. Defaults to all 12 months and supports uniform (`sizing fixed`) or adaptive (`sizing auto`) card heights.
+
+- Header: `@timeline style:milestones` (aliases: @milestones, @jalons, @milestone-chart)
+- Elements: 1 to 30 (best with 3 to 12)
+- Good for: milestone roadmap; delivery schedule by month; release train overview
+
+Element lines:
+- `milestone "title" "subtitle"` (aliases: jalon, gate, deliverable, event): One milestone card stacked in its period column (label: code, date: period/date, icon:, done/current/risk/late) — flags: done, current, risk, late
+
+Settings (at most once):
+- `sizing "fixed|auto"`: Card height mode: fixed (all cards match the tallest card) or auto (each card fits its own text)
+- `periods "period" "…"`: Ordered X-axis time periods; defaults to the 12 months and keeps empty periods visible
+- `y "label"`: Optional label along the vertical axis
+
+Example:
+
+```mplate
+@timeline style:milestones "Delivery milestones"
+  sizing fixed
+  y "Milestones"
+  milestone "Kick-off" "Steering alignment" label:"M1" date:"10 Jan" done icon:flag
+  milestone "Architecture freeze" "Core specs signed" label:"M2" date:"24 Jan" done icon:shield-check
+  milestone "Alpha build" "Internal demo" label:"M3" date:"12 Mar" current icon:cpu
+  milestone "Security review" "External audit" label:"M4" date:"08 Apr" risk icon:lock
+  milestone "Pilot launch" "First three sites" label:"M5" date:"22 Apr" icon:rocket
+  milestone "Beta rollout" "Early adopters" label:"M6" date:"15 Jun" icon:users
+  milestone "General availability" "Full rollout" label:"M7" date:"18 Sep" icon:sparkles
+```
+
 ## Stacked funnel — `funnel:stack`
 
 Narrowing layers with the key figure inside each layer and the explanation on the right.

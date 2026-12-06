@@ -67,7 +67,7 @@ Demandez ensuite : *« Dessine notre feuille de route T3 sous forme de timeline 
 
 ## Templates
 
-25 templates répartis en 13 familles — processus (`process`), frise chronologique (`timeline` : axe, vertical, couloirs, Gantt), entonnoir (`funnel`), pyramide (`pyramid`), cycle (`cycle`), carte mentale (`brain`), cartes (`cards`), indicateurs (`kpi` : tuiles, jauges), comparatif (`comparison` : colonnes, tableau), matrice (`matrix` : 2×2, SWOT), organigramme (`org`), pile d'architecture (`stack`) et diagramme de Venn (`venn`). Catalogue complet avec exemples : [docs/templates.md](docs/templates.md) (en anglais).
+26 templates répartis en 13 familles — processus (`process`), frise chronologique (`timeline` : axe, vertical, couloirs, Gantt, jalons), entonnoir (`funnel`), pyramide (`pyramid`), cycle (`cycle`), carte mentale (`brain`), cartes (`cards`), indicateurs (`kpi` : tuiles, jauges), comparatif (`comparison` : colonnes, tableau), matrice (`matrix` : 2×2, SWOT), organigramme (`org`), pile d'architecture (`stack`) et diagramme de Venn (`venn`). Catalogue complet avec exemples : [docs/templates.md](docs/templates.md) (en anglais).
 
 | | |
 | --- | --- |

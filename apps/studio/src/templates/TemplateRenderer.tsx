@@ -1,12 +1,92 @@
 import { useLayoutEffect, useMemo, useRef, type ReactElement } from 'react'
 import { useTemplateStore, type Rect } from './store'
 import { useTemplateDragResize } from './useTemplateDragResize'
-import { connectorGeometry, elementTransform, isTopLevelId, parentIdOf, projectRect } from './geometry'
+import { connectorGeometry, counterScaleTransform, elementTransform, isTopLevelId, parentIdOf, projectRect, translateRotateTransform } from './geometry'
 
 const ID_ATTRIBUTE = 'data-mplate-id'
 const SHAPE_SELECTOR = ':is(rect, path, circle, ellipse, polygon, polyline, line)'
 const SAFE_ELEMENT_ID = /^[a-zA-Z0-9_-]+$/
 const SAFE_STROKE_COLOR = /^(?:transparent|none|#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8}))$/i
+
+function restoreOriginalGeometry(element: SVGGElement): void {
+  element.querySelectorAll<SVGRectElement>('rect[data-orig-width], rect[data-orig-height]').forEach(rect => {
+    const origW = rect.getAttribute('data-orig-width')
+    const origH = rect.getAttribute('data-orig-height')
+    if (origW !== null) rect.setAttribute('width', origW)
+    if (origH !== null) rect.setAttribute('height', origH)
+  })
+  element.querySelectorAll<SVGTSpanElement>('tspan[data-orig-x]').forEach(span => {
+    const origX = span.getAttribute('data-orig-x')
+    if (origX !== null) span.setAttribute('x', origX)
+  })
+  element.querySelectorAll<SVGElement>('[data-orig-transform]').forEach(node => {
+    const origTransform = node.getAttribute('data-orig-transform')
+    if (origTransform) node.setAttribute('transform', origTransform)
+    else node.removeAttribute('transform')
+  })
+}
+
+function findDirectCardRect(element: SVGGElement, natural: Rect): SVGRectElement | null {
+  if (element.querySelector(`[${ID_ATTRIBUTE}]`)) return null
+  if (element.querySelector(':scope > :is(path, circle, ellipse, polygon, polyline, line)')) return null
+  const firstRect = element.querySelector<SVGRectElement>(':scope > rect')
+  if (!firstRect) return null
+  const x = Number(firstRect.getAttribute('x'))
+  const y = Number(firstRect.getAttribute('y'))
+  const width = Number(firstRect.getAttribute('data-orig-width') ?? firstRect.getAttribute('width'))
+  const height = Number(firstRect.getAttribute('data-orig-height') ?? firstRect.getAttribute('height'))
+  if (Math.abs(x - natural.x) > 2 || Math.abs(y - natural.y) > 2) return null
+  if (Math.abs(width - natural.width) > 4 || Math.abs(height - natural.height) > 4) return null
+  return firstRect
+}
+
+function applyDirectCardResize(element: SVGGElement, cardRect: SVGRectElement, natural: Rect, position: Rect): void {
+  if (!cardRect.hasAttribute('data-orig-width')) cardRect.setAttribute('data-orig-width', cardRect.getAttribute('width') ?? String(natural.width))
+  if (!cardRect.hasAttribute('data-orig-height')) cardRect.setAttribute('data-orig-height', cardRect.getAttribute('height') ?? String(natural.height))
+  cardRect.setAttribute('width', String(position.width))
+  cardRect.setAttribute('height', String(position.height))
+
+  element.querySelectorAll<SVGRectElement>(':scope > rect').forEach(rect => {
+    if (rect === cardRect) return
+    const x = Number(rect.getAttribute('x'))
+    const origWidth = Number(rect.getAttribute('data-orig-width') ?? rect.getAttribute('width'))
+    const origHeight = Number(rect.getAttribute('data-orig-height') ?? rect.getAttribute('height'))
+    if (Math.abs(x - natural.x) <= 2 && origWidth <= 8 && origHeight >= natural.height * 0.7) {
+      if (!rect.hasAttribute('data-orig-height')) rect.setAttribute('data-orig-height', String(origHeight))
+      rect.setAttribute('height', String(position.height))
+    }
+  })
+
+  const widthDelta = position.width - natural.width
+  if (Math.abs(widthDelta) > 0.01) {
+    element.querySelectorAll<SVGTextElement>(':scope > text[text-anchor="end"]').forEach(text => {
+      text.querySelectorAll<SVGTSpanElement>('tspan').forEach(span => {
+        const rawX = span.getAttribute('data-orig-x') ?? span.getAttribute('x')
+        if (!rawX) return
+        if (!span.hasAttribute('data-orig-x')) span.setAttribute('data-orig-x', rawX)
+        const baseX = Number(rawX)
+        if (Number.isFinite(baseX)) span.setAttribute('x', String(baseX + widthDelta))
+      })
+    })
+  }
+}
+
+function applyCounterScale(element: SVGGElement, scaleX: number, scaleY: number): void {
+  element.querySelectorAll<SVGGraphicsElement>(':scope > :is(text, g[data-icon])').forEach(child => {
+    if (!child.hasAttribute('data-orig-transform')) {
+      child.setAttribute('data-orig-transform', child.getAttribute('transform') ?? '')
+    }
+    const origTransform = child.getAttribute('data-orig-transform') ?? ''
+    try {
+      const box = child.getBBox()
+      const cx = box.x + box.width / 2
+      const cy = box.y + box.height / 2
+      child.setAttribute('transform', counterScaleTransform(cx, cy, scaleX, scaleY, origTransform))
+    } catch {
+      return
+    }
+  })
+}
 
 interface SvgContent {
   markup: string
@@ -95,15 +175,28 @@ export function TemplateRenderer(): ReactElement | null {
     root.querySelectorAll<SVGGElement>(`[${ID_ATTRIBUTE}]`).forEach(element => {
       const id = element.getAttribute(ID_ATTRIBUTE)
       if (!id || !isTopLevelId(id, naturalRects)) return
+      restoreOriginalGeometry(element)
       const natural = naturalRects[id]
       const position = positions[id]
-      if (natural && position && adjustedIds.has(id)) {
+      const isAdjusted = adjustedIds.has(id)
+      const scaleX = isAdjusted && natural && position && natural.width > 0 ? position.width / natural.width : 1
+      const scaleY = isAdjusted && natural && position && natural.height > 0 ? position.height / natural.height : 1
+      const isScaled = Math.abs(scaleX - 1) > 0.0001 || Math.abs(scaleY - 1) > 0.0001
+      if (natural && position && isAdjusted) {
         deltas[id] = {
           dx: position.x + position.width / 2 - (natural.x + natural.width / 2),
           dy: position.y + position.height / 2 - (natural.y + natural.height / 2),
         }
       }
-      const transform = elementTransform(natural, position, adjustedIds.has(id), rotations[id])
+      const cardRect = isAdjusted && natural && position && isScaled ? findDirectCardRect(element, natural) : null
+      let transform: string | undefined
+      if (cardRect && natural && position) {
+        applyDirectCardResize(element, cardRect, natural, position)
+        transform = translateRotateTransform(natural, position, isAdjusted, rotations[id])
+      } else {
+        transform = elementTransform(natural, position, isAdjusted, rotations[id])
+        if (isScaled && Math.abs(scaleX - scaleY) > 0.001) applyCounterScale(element, scaleX, scaleY)
+      }
       if (transform) element.setAttribute('transform', transform)
       else element.removeAttribute('transform')
     })

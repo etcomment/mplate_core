@@ -13,6 +13,25 @@ export function isTopLevelId(id: string, known: Record<string, unknown>): boolea
   return parentIdOf(id, known) === undefined
 }
 
+export function translateRotateTransform(natural: Rect | undefined, position: Rect | undefined, isAdjusted: boolean, rotation: number | undefined): string | undefined {
+  const parts: string[] = []
+  const target = isAdjusted && position ? position : natural
+  if (rotation && target) parts.push(`rotate(${round(rotation)} ${round(target.x + target.width / 2)} ${round(target.y + target.height / 2)})`)
+  if (isAdjusted && natural && position) {
+    const isMoved = Math.abs(position.x - natural.x) > 0.01 || Math.abs(position.y - natural.y) > 0.01
+    if (isMoved) parts.push(`translate(${round(position.x - natural.x)} ${round(position.y - natural.y)})`)
+  }
+  return parts.length > 0 ? parts.join(' ') : undefined
+}
+
+export function counterScaleTransform(cx: number, cy: number, scaleX: number, scaleY: number, existingTransform?: string | null): string {
+  const uniform = Math.min(scaleX, scaleY)
+  const fixX = round(uniform / scaleX)
+  const fixY = round(uniform / scaleY)
+  const compensate = `translate(${round(cx)} ${round(cy)}) scale(${fixX} ${fixY}) translate(${round(-cx)} ${round(-cy)})`
+  return existingTransform && existingTransform.trim() !== '' ? `${compensate} ${existingTransform}` : compensate
+}
+
 export function elementTransform(natural: Rect | undefined, position: Rect | undefined, isAdjusted: boolean, rotation: number | undefined): string | undefined {
   const parts: string[] = []
   const target = isAdjusted && position ? position : natural

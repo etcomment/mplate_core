@@ -152,6 +152,56 @@ export function rewriteElementLine(source: string, edit: FieldEdit): string {
   return lines.join('\n')
 }
 
+export function rewriteElementColor(source: string, lineNumber: number, color: string): string {
+  const lines = source.split('\n')
+  const index = lineNumber - 1
+  const line = lines[index]
+  if (line === undefined) return source
+  const tokens = tokenize(line)
+  if (tokens.length === 0) return source
+  const existing = tokens.slice(1).find((token) => !token.isQuoted && (token.text.startsWith('#') || token.text.startsWith('color:')))
+  const trimmed = color.trim()
+  if (!trimmed || trimmed === 'transparent' || trimmed === 'none') {
+    if (!existing) return source
+    const start = line.slice(0, existing.start).replace(/[ \t]+$/, '').length
+    lines[index] = replaceRange(line, start, existing.end, '')
+    return lines.join('\n')
+  }
+  const formatted = trimmed.startsWith('#') ? trimmed : `color:${trimmed}`
+  lines[index] = existing
+    ? replaceRange(line, existing.start, existing.end, formatted)
+    : `${line.replace(/[ \t]+$/, '')} ${formatted}`
+  return lines.join('\n')
+}
+
+export function toggleElementFlag(source: string, lineNumber: number, flag: string, exclusiveFlags: readonly string[] = []): string {
+  const lines = source.split('\n')
+  const index = lineNumber - 1
+  const line = lines[index]
+  if (line === undefined) return source
+  const tokens = tokenize(line)
+  if (tokens.length === 0) return source
+  const target = flag.toLowerCase()
+  const activeTokens = tokens.slice(1).filter((token) => !token.isQuoted && token.text.toLowerCase() === target)
+  const removeTokens = (currentLine: string, list: LineToken[]): string => {
+    let next = currentLine
+    for (let position = list.length - 1; position >= 0; position--) {
+      const token = list[position]!
+      const start = next.slice(0, token.start).replace(/[ \t]+$/, '').length
+      next = replaceRange(next, start, token.end, '')
+    }
+    return next
+  }
+  if (activeTokens.length > 0) {
+    lines[index] = removeTokens(line, activeTokens)
+    return lines.join('\n')
+  }
+  const excludedSet = new Set(exclusiveFlags.map((item) => item.toLowerCase()))
+  const toRemove = tokens.slice(1).filter((token) => !token.isQuoted && excludedSet.has(token.text.toLowerCase()))
+  lines[index] = `${removeTokens(line, toRemove).replace(/[ \t]+$/, '')} ${flag}`
+  return lines.join('\n')
+}
+
 export function readHeaderTitle(source: string): { line: number; title: string } | undefined {
   const lines = source.split('\n')
   const index = lines.findIndex((line) => line.trim().startsWith('@'))

@@ -8,8 +8,21 @@ import { fieldStyles } from './fieldStyles'
 import { INK_COLOR, theme } from '../../lib/theme'
 import { TEMPLATE_ICONS } from '../../icons/registry'
 import { readElementFields } from '../../templates/elementFields'
-import { rewriteElementLine, type EditableField } from '../../templates/dslLines'
+import { rewriteElementColor, rewriteElementLine, toggleElementFlag, type EditableField } from '../../templates/dslLines'
 import { boundingRect, isTopLevelId } from '../../templates/geometry'
+
+const EXCLUSIVE_FLAG_GROUPS: readonly (readonly string[])[] = [
+  ['done', 'current', 'risk', 'late'],
+  ['good', 'bad'],
+  ['yes', 'pro', 'plus', 'no', 'con', 'minus'],
+]
+
+function exclusiveGroupFor(flag: string, availableFlags: readonly string[]): string[] {
+  const lower = flag.toLowerCase()
+  const group = EXCLUSIVE_FLAG_GROUPS.find((entry) => entry.includes(lower))
+  if (!group) return []
+  return group.filter((entry) => entry !== lower && availableFlags.includes(entry))
+}
 
 const FIELD_LABELS: Record<EditableField, string> = {
   title: 'Titre / Texte',
@@ -139,15 +152,29 @@ export function TemplateElementProperties() {
   const rectOf = (id: string): Rect => templateElementPositions[id] ?? naturalRects[id] ?? { x: 0, y: 0, width: 100, height: 100 }
   const groupPos = boundingRect(geometryIds.map(rectOf)) ?? { x: 0, y: 0, width: 0, height: 0 }
   const primaryRot = templateElementRotations[geometryIds[0] ?? primaryId] ?? 0
-  const primaryFill = templateColors[primaryId] ?? ''
   const primaryStroke = templateStrokeColors[primaryId] ?? ''
   const primaryStrokeWidth = templateStrokeWidths[primaryId] ?? (primaryStroke && primaryStroke !== 'transparent' && primaryStroke !== 'none' ? 2 : 0)
   const fields = info ? readElementFields(dslText, info.line, result?.card) : undefined
+  const primaryFill = (fields?.color || templateColors[primaryId]) ?? ''
 
   const handleFieldChange = (field: EditableField, value: string) => {
     if (!info || !fields) return
     const edit = { line: info.line, field, value, positional: fields.spec?.positional ?? ['title', 'subtitle'] }
     setDslText(rewriteElementLine(dslText, fields.spec?.flags ? { ...edit, flags: fields.spec.flags } : edit))
+  }
+
+  const handleColorChange = (color: string) => {
+    let nextDsl = dslText
+    for (const id of elements) {
+      const elementInfo = result?.elements.find(element => element.id === id)
+      if (elementInfo) {
+        nextDsl = rewriteElementColor(nextDsl, elementInfo.line, color)
+        if (templateColors[id] !== undefined) updateTemplateColor(id, 'transparent')
+      } else {
+        updateTemplateColor(id, color)
+      }
+    }
+    if (nextDsl !== dslText) setDslText(nextDsl)
   }
 
   const rotateSelection = (targetRot: number) => {
@@ -284,10 +311,34 @@ export function TemplateElementProperties() {
         <div style={{ ...fieldStyles.section, ...styles.hint }}>Cet élément suit son parent : déplacez le parent pour le déplacer.</div>
       )}
 
+      {!isMulti && info && fields?.spec?.flags && fields.spec.flags.length > 0 ? (
+        <div style={fieldStyles.section}>
+          <label style={fieldStyles.sectionLabel}>Balises / Statuts</label>
+          <div style={styles.flagsRow}>
+            {fields.spec.flags.map(flag => {
+              const isActive = fields.flags.includes(flag.toLowerCase())
+              return (
+                <button
+                  key={flag}
+                  type="button"
+                  onClick={() => setDslText(toggleElementFlag(dslText, info.line, flag, exclusiveGroupFor(flag, fields.spec?.flags ?? [])))}
+                  style={{
+                    ...styles.flagPill,
+                    ...(isActive ? styles.flagPillActive : {}),
+                  }}
+                >
+                  {flag}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ) : null}
+
       <ColorField
         label="Remplissage (Fill)"
         value={primaryFill}
-        onChange={(c) => elements.forEach(id => updateTemplateColor(id, c))}
+        onChange={handleColorChange}
       />
 
       <div style={fieldStyles.section}>
@@ -425,5 +476,26 @@ const styles: Record<string, React.CSSProperties> = {
   iconChoiceActive: {
     borderColor: theme.color.accent,
     background: theme.color.bgSurfaceHover,
+  },
+  flagsRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: theme.spacing.xs,
+  },
+  flagPill: {
+    padding: `3px ${theme.spacing.sm}`,
+    border: `1px solid ${theme.color.border}`,
+    borderRadius: 12,
+    background: theme.color.bgPanel,
+    color: theme.color.textSecondary,
+    fontSize: theme.font.sizeXs,
+    fontFamily: theme.font.mono,
+    cursor: 'pointer',
+  },
+  flagPillActive: {
+    background: theme.color.accent,
+    color: theme.color.textOnPrimary,
+    borderColor: theme.color.accent,
+    fontWeight: theme.font.weightSemibold,
   },
 }

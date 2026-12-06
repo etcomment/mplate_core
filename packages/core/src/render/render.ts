@@ -82,7 +82,7 @@ export function renderDocumentWith(engine: Engine, document: DslDocument, option
     input.items = input.items.slice(0, max)
   }
   if (diagnostics.some((diagnostic) => diagnostic.severity === 'error')) return failure(diagnostics, template)
-  const requestedWidth = options.width ?? Number(header.attributes.width ?? DEFAULT_WIDTH)
+  const requestedWidth = options.width ?? Number(header.attributes.width ?? template.card.defaultWidth ?? DEFAULT_WIDTH)
   const width = Number.isFinite(requestedWidth) ? Math.min(3000, Math.max(480, requestedWidth)) : DEFAULT_WIDTH
   const overrides = options.overrides ?? {}
   applyContentOverrides(input.items, overrides, theme, diagnostics)

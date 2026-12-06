@@ -35,6 +35,7 @@ export interface IdentityCard {
   description: string
   useCases: string[]
   items: ItemRange
+  defaultWidth?: number
   elements: ElementSpec[]
   settings: SettingSpec[]
   example: string

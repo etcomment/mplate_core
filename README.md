@@ -67,7 +67,7 @@ Then ask: *“Draw our Q3 roadmap as an mplate timeline.”* See [docs/mcp.md](d
 
 ## Templates
 
-25 templates in 13 families — process, timeline (axis, vertical, swimlanes, Gantt), funnel, pyramid, cycle, brain (mind map), cards, KPI (tiles, gauges), comparison (columns, table), matrix (2×2, SWOT), org chart, architecture stack and Venn. Full catalogue with examples: [docs/templates.md](docs/templates.md).
+26 templates in 13 families — process, timeline (axis, vertical, swimlanes, Gantt, milestones), funnel, pyramid, cycle, brain (mind map), cards, KPI (tiles, gauges), comparison (columns, table), matrix (2×2, SWOT), org chart, architecture stack and Venn. Full catalogue with examples: [docs/templates.md](docs/templates.md).
 
 | | |
 | --- | --- |

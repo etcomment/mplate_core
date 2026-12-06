@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { boundingRect, connectorGeometry, elementTransform, isTopLevelId, parentIdOf, projectRect } from '../src/templates/geometry'
+import { boundingRect, connectorGeometry, counterScaleTransform, elementTransform, isTopLevelId, parentIdOf, projectRect, translateRotateTransform } from '../src/templates/geometry'
 
 const natural = { x: 100, y: 50, width: 200, height: 100 }
 
@@ -18,6 +18,16 @@ describe('element transforms', () => {
 
   it('rotates around the centre of the displayed box', () => {
     expect(elementTransform(natural, natural, false, 90)).toBe('rotate(90 200 100)')
+  })
+
+  it('translates and rotates direct-resized cards without scaling', () => {
+    expect(translateRotateTransform(natural, { x: 120, y: 40, width: 320, height: 140 }, true, undefined)).toBe('translate(20 -10)')
+    expect(translateRotateTransform(natural, { x: 100, y: 50, width: 320, height: 140 }, true, 45)).toBe('rotate(45 260 120)')
+  })
+
+  it('counter-scales text and icons to prevent distortion on stretched shapes', () => {
+    expect(counterScaleTransform(150, 80, 2, 0.5)).toBe('translate(150 80) scale(0.25 1) translate(-150 -80)')
+    expect(counterScaleTransform(12, 12, 2, 1, 'translate(5 5) scale(0.5)')).toBe('translate(12 12) scale(0.5 1) translate(-12 -12) translate(5 5) scale(0.5)')
   })
 })
 

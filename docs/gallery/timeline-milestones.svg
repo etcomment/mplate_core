@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 418" width="1600" height="418" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" data-mplate-template="timeline:milestones" data-mplate-theme="default">
+  <title>Delivery milestones</title>
+  <rect width="1600" height="418" fill="#ffffff"/>
+  <g data-mplate-layer="content">
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="30" font-weight="700" fill="#1b2133">
+      <tspan x="48" y="75.15">Delivery milestones</tspan>
+    </text>
+    <rect x="327" y="145.5" width="119.5" height="182" rx="6" fill="#f0f2fc"/>
+    <line x1="386.75" y1="147.5" x2="386.75" y2="327.5" stroke="#a1b0ec" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="60" y="234.05" transform="rotate(-90 60.00 229.50)" text-anchor="middle" font-size="13" font-weight="700" fill="#5b6478" font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif">Milestones</text>
+    <line x1="76" y1="337.5" x2="76" y2="141.5" stroke="#5b6478" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M76 131.5 L70 143.5 L82 143.5 Z" fill="#5b6478"/>
+    <line x1="66" y1="327.5" x2="1542" y2="327.5" stroke="#5b6478" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M1552 327.5 L1540 321.5 L1540 333.5 Z" fill="#5b6478"/>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="143.75" y="354.58">Jan</tspan>
+    </text>
+    <g data-mplate-id="milestone-0">
+      <rect x="86" y="242.63" width="115.5" height="74.88" rx="8" fill="#deefe7" stroke="#76bb9b" stroke-width="1.2"/>
+      <rect x="86" y="242.63" width="3.5" height="74.88" rx="2" fill="#138a52"/>
+      <rect x="96" y="248.63" width="21.9" height="16" rx="4" fill="#138a52"/>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">
+        <tspan x="106.95" y="259.43">M1</tspan>
+      </text>
+      <g transform="translate(121.90 250.13) scale(0.5417)" fill="none" stroke="#138a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="flag">
+        <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>
+      </g>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="600" fill="#5b6478" text-anchor="end">
+        <tspan x="194.5" y="259.43">10 Jan</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2133">
+        <tspan x="96" y="278.03">Kick-off</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10.5" fill="#5b6478">
+        <tspan x="96" y="293.5">Steering alignment</tspan>
+      </text>
+    </g>
+    <g data-mplate-id="milestone-1">
+      <rect x="86" y="161.75" width="115.5" height="74.88" rx="8" fill="#deefe7" stroke="#76bb9b" stroke-width="1.2"/>
+      <rect x="86" y="161.75" width="3.5" height="74.88" rx="2" fill="#138a52"/>
+      <rect x="96" y="167.75" width="21.9" height="16" rx="4" fill="#138a52"/>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">
+        <tspan x="106.95" y="178.55">M2</tspan>
+      </text>
+      <g transform="translate(121.90 169.25) scale(0.5417)" fill="none" stroke="#138a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="shield-check">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </g>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="600" fill="#5b6478" text-anchor="end">
+        <tspan x="194.5" y="178.55">24 Jan</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2133">
+        <tspan x="96" y="197.16">Architecture</tspan>
+        <tspan x="96" y="211.53">freeze</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10.5" fill="#5b6478">
+        <tspan x="96" y="227">Core specs signed</tspan>
+      </text>
+    </g>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6478" text-anchor="middle">
+      <tspan x="143.75" y="150.61">2</tspan>
+    </text>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="265.25" y="354.58">Feb</tspan>
+    </text>
+    <circle cx="386.75" cy="327.5" r="4.5" fill="#4361d8" stroke="#ffffff" stroke-width="2"/>
+    <rect x="367.91" y="339.5" width="37.69" height="22" rx="11" fill="#4361d8"/>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">
+      <tspan x="386.75" y="353.58">Mar</tspan>
+    </text>
+    <g data-mplate-id="milestone-2">
+      <rect x="329" y="242.63" width="115.5" height="74.88" rx="8" fill="#d6dcf6" stroke="#4361d8" stroke-width="2.2"/>
+      <rect x="329" y="242.63" width="3.5" height="74.88" rx="2" fill="#4361d8"/>
+      <rect x="339" y="248.63" width="21.9" height="16" rx="4" fill="#4361d8"/>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">
+        <tspan x="349.95" y="259.43">M3</tspan>
+      </text>
+      <g transform="translate(364.90 250.13) scale(0.5417)" fill="none" stroke="#4361d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="cpu">
+        <path d="M12 20v2"/>
+        <path d="M12 2v2"/>
+        <path d="M17 20v2"/>
+        <path d="M17 2v2"/>
+        <path d="M2 12h2"/>
+        <path d="M2 17h2"/>
+        <path d="M2 7h2"/>
+        <path d="M20 12h2"/>
+        <path d="M20 17h2"/>
+        <path d="M20 7h2"/>
+        <path d="M7 20v2"/>
+        <path d="M7 2v2"/>
+        <rect x="4" y="4" width="16" height="16" rx="2"/>
+        <rect x="8" y="8" width="8" height="8" rx="1"/>
+      </g>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="600" fill="#5b6478" text-anchor="end">
+        <tspan x="437.5" y="259.43">12 Mar</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2133">
+        <tspan x="339" y="278.03">Alpha build</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10.5" fill="#5b6478">
+        <tspan x="339" y="293.5">Internal demo</tspan>
+      </text>
+    </g>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="508.25" y="354.58">Apr</tspan>
+    </text>
+    <g data-mplate-id="milestone-3">
+      <rect x="450.5" y="242.63" width="115.5" height="74.88" rx="8" fill="#f7e3e1" stroke="#e08b85" stroke-width="1.2"/>
+      <rect x="450.5" y="242.63" width="3.5" height="74.88" rx="2" fill="#c9372c"/>
+      <rect x="460.5" y="248.63" width="21.9" height="16" rx="4" fill="#c9372c"/>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">
+        <tspan x="471.45" y="259.43">M4</tspan>
+      </text>
+      <g transform="translate(486.40 250.13) scale(0.5417)" fill="none" stroke="#c9372c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="lock">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </g>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="600" fill="#5b6478" text-anchor="end">
+        <tspan x="559" y="259.43">08 Apr</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2133">
+        <tspan x="460.5" y="278.03">Security review</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10.5" fill="#5b6478">
+        <tspan x="460.5" y="293.5">External audit</tspan>
+      </text>
+    </g>
+    <g data-mplate-id="milestone-4">
+      <rect x="450.5" y="161.75" width="115.5" height="74.88" rx="8" fill="#fbe7e2" stroke="#ef9e86" stroke-width="1.2"/>
+      <rect x="450.5" y="161.75" width="3.5" height="74.88" rx="2" fill="#e4572e"/>
+      <rect x="460.5" y="167.75" width="21.9" height="16" rx="4" fill="#e4572e"/>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="800" fill="#111111" text-anchor="middle">
+        <tspan x="471.45" y="178.55">M5</tspan>
+      </text>
+      <g transform="translate(486.40 169.25) scale(0.5417)" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="rocket">
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/>
+        <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/>
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>
+      </g>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="600" fill="#5b6478" text-anchor="end">
+        <tspan x="559" y="178.55">22 Apr</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2133">
+        <tspan x="460.5" y="197.16">Pilot launch</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10.5" fill="#5b6478">
+        <tspan x="460.5" y="212.63">First three sites</tspan>
+      </text>
+    </g>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6478" text-anchor="middle">
+      <tspan x="508.25" y="150.61">2</tspan>
+    </text>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="629.75" y="354.58">May</tspan>
+    </text>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="751.25" y="354.58">Jun</tspan>
+    </text>
+    <g data-mplate-id="milestone-5">
+      <rect x="693.5" y="242.63" width="115.5" height="74.88" rx="8" fill="#e1f1fa" stroke="#84c7e8" stroke-width="1.2"/>
+      <rect x="693.5" y="242.63" width="3.5" height="74.88" rx="2" fill="#2b9ed8"/>
+      <rect x="703.5" y="248.63" width="21.9" height="16" rx="4" fill="#2b9ed8"/>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="800" fill="#111111" text-anchor="middle">
+        <tspan x="714.45" y="259.43">M6</tspan>
+      </text>
+      <g transform="translate(729.40 250.13) scale(0.5417)" fill="none" stroke="#248fc5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="users">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <path d="M16 3.128a4 4 0 0 1 0 7.744"/>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+        <circle cx="9" cy="7" r="4"/>
+      </g>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="600" fill="#5b6478" text-anchor="end">
+        <tspan x="802" y="259.43">15 Jun</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2133">
+        <tspan x="703.5" y="278.03">Beta rollout</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10.5" fill="#5b6478">
+        <tspan x="703.5" y="293.5">Early adopters</tspan>
+      </text>
+    </g>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="872.75" y="354.58">Jul</tspan>
+    </text>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="994.25" y="354.58">Aug</tspan>
+    </text>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="1115.75" y="354.58">Sep</tspan>
+    </text>
+    <g data-mplate-id="milestone-6">
+      <rect x="1058" y="242.63" width="115.5" height="74.88" rx="8" fill="#fff6e4" stroke="#fed98e" stroke-width="1.2"/>
+      <rect x="1058" y="242.63" width="3.5" height="74.88" rx="2" fill="#fdbe3c"/>
+      <rect x="1068" y="248.63" width="21.9" height="16" rx="4" fill="#fdbe3c"/>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="800" fill="#111111" text-anchor="middle">
+        <tspan x="1078.95" y="259.43">M7</tspan>
+      </text>
+      <g transform="translate(1093.90 250.13) scale(0.5417)" fill="none" stroke="#ba7e02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="sparkles">
+        <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+        <path d="M20 2v4"/>
+        <path d="M22 4h-4"/>
+        <circle cx="4" cy="20" r="2"/>
+      </g>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10" font-weight="600" fill="#5b6478" text-anchor="end">
+        <tspan x="1166.5" y="259.43">18 Sep</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b2133">
+        <tspan x="1068" y="278.03">General</tspan>
+        <tspan x="1068" y="292.41">availability</tspan>
+      </text>
+      <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="10.5" fill="#5b6478">
+        <tspan x="1068" y="307.88">Full rollout</tspan>
+      </text>
+    </g>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="1237.25" y="354.58">Oct</tspan>
+    </text>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="1358.75" y="354.58">Nov</tspan>
+    </text>
+    <text font-family="Inter, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="11" font-weight="700" fill="#1b2133" text-anchor="middle">
+      <tspan x="1480.25" y="354.58">Dec</tspan>
+    </text>
+  </g>
+</svg>

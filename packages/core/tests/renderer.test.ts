@@ -71,6 +71,6 @@ describe('built-in catalogue', () => {
     const { BUILT_IN_TEMPLATES } = await import('../src/templates/registry.js')
     const { checkTemplates } = await import('../src/renderer.js')
     expect(() => checkTemplates(BUILT_IN_TEMPLATES)).not.toThrow()
-    expect(BUILT_IN_TEMPLATES).toHaveLength(25)
+    expect(BUILT_IN_TEMPLATES).toHaveLength(26)
   })
 })

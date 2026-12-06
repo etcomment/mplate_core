@@ -114,6 +114,69 @@ describe('render', () => {
       expect(result.svg).toContain('data-mplate-to=')
     }
   })
+
+  it('stacks timeline:milestones by smart date matching and renders codes, icons, status colours and empty periods', () => {
+    const result = render(`@timeline style:milestones "Release train"
+  periods "Janvier" "Février" "Mars" "Q2"
+  y "Jalons"
+  milestone "Cadrage" "Atelier" label:"J1" date:"15 Jan" done icon:flag
+  milestone "Gel specs" label:"J2" date:"2027-01-28" current icon:lock
+  milestone "Recette" label:"J3" date:"12/03" risk #123456
+  milestone "Go live" label:"J4" date:"18 Avr" late icon:rocket`)
+    expect(result.ok).toBe(true)
+    expect(result.diagnostics).toEqual([])
+    expect(result.template?.id).toBe('timeline:milestones')
+    for (const expected of ['Janvier', 'Février', 'Mars', 'Q2', 'J1', 'J2', 'J3', 'J4', '15 Jan', '2027-01-28', '12/03', '18 Avr', 'Jalons', '#123456', 'data-icon="flag"', 'data-icon="lock"', 'data-icon="rocket"']) {
+      expect(result.svg).toContain(expected)
+    }
+    const j1 = result.layout.textBoxes.find((box) => box.text === 'J1')!
+    const j2 = result.layout.textBoxes.find((box) => box.text === 'J2')!
+    const j3 = result.layout.textBoxes.find((box) => box.text === 'J3')!
+    const j4 = result.layout.textBoxes.find((box) => box.text === 'J4')!
+    expect(Math.abs(j1.x - j2.x)).toBeLessThan(1)
+    expect(j2.y).toBeLessThan(j1.y)
+    expect(j3.x).toBeGreaterThan(j1.x + 200)
+    expect(j4.x).toBeGreaterThan(j3.x + 100)
+  })
+
+  it('defaults timeline:milestones to 12 months and equalises heights with sizing fixed', () => {
+    const defaultMonths = render(`@timeline style:milestones
+  milestone "Kick-off" label:"M1" date:"10 Jan"
+  milestone "Go live" label:"M2" date:"15 Dec"`)
+    expect(defaultMonths.ok).toBe(true)
+    expect(defaultMonths.diagnostics).toEqual([])
+    for (const month of ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']) {
+      expect(defaultMonths.svg).toContain(`>${month}<`)
+    }
+
+    const bodyRectHeights = (svg: string): string[] => {
+      const matches = [...svg.matchAll(/data-mplate-id="milestone-\d+">\s*<rect[^>]*\bheight="([^"]+)"/g)]
+      return matches.map((match) => match[1]!)
+    }
+
+    const baseItems = `milestone "Short" label:"M1" date:"10 Jan"
+  milestone "Detailed deliverable" "First line\\nSecond line\\nThird line" label:"M2" date:"12 Mar"`
+    const fixedHeights = bodyRectHeights(render(`@timeline style:milestones\n  sizing fixed\n  ${baseItems}`).svg)
+    const autoHeights = bodyRectHeights(render(`@timeline style:milestones\n  sizing auto\n  ${baseItems}`).svg)
+    expect(fixedHeights).toHaveLength(2)
+    expect(fixedHeights[0]).toBe(fixedHeights[1])
+    expect(Number(autoHeights[1])).toBeGreaterThan(Number(autoHeights[0]))
+
+    const frenchBySlashDate = render(`@jalons
+  jalon "Cadrage" label:"J1" date:"15/06"`)
+    expect(frenchBySlashDate.ok).toBe(true)
+    for (const month of ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc']) {
+      expect(frenchBySlashDate.svg).toContain(`>${month}<`)
+    }
+
+    const autoFrench = render(`@timeline style:milestones
+  milestone "Recette" label:"J2" date:"12 Avr" current`)
+    expect(autoFrench.ok).toBe(true)
+    expect(autoFrench.svg).toContain('>Fév<')
+    expect(autoFrench.svg).toContain('>Août<')
+    expect(autoFrench.svg).toContain('stroke-width="2.2"')
+    expect(autoFrench.svg).toContain('stroke-dasharray="4 4"')
+  })
 })
 
 describe('validate', () => {

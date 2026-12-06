@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { describeTemplate } from '@mplate/core'
-import { readDocumentSubtitle, readHeaderTitle, rewriteDocumentSubtitle, rewriteElementLine, rewriteHeaderTitle } from '../src/templates/dslLines'
+import { readDocumentSubtitle, readHeaderTitle, rewriteDocumentSubtitle, rewriteElementColor, rewriteElementLine, rewriteHeaderTitle, toggleElementFlag } from '../src/templates/dslLines'
 import { readElementFields } from '../src/templates/elementFields'
 
 const SOURCE = `@process style:chevrons "Delivery"
@@ -100,6 +100,20 @@ describe('rewriteElementLine', () => {
     expect(readElementFields(swapped, 2, describeTemplate('org:tree')).icon).toBe('shield-check')
     const removed = rewriteElementLine(swapped, { line: 2, field: 'icon', value: '', positional: ['title', 'subtitle'] })
     expect(removed.split('\n')[1]).toBe('  unit "CEO" "Chief Executive"')
+  })
+
+  it('adds, updates, reads and removes element colours and flags in DSL lines', () => {
+    const milestones = '@timeline style:milestones\n  milestone "Kick-off" label:"M1" date:"10 Jan" done icon:flag'
+    const recoloured = rewriteElementColor(milestones, 2, '#123456')
+    expect(recoloured.split('\n')[1]).toBe('  milestone "Kick-off" label:"M1" date:"10 Jan" done icon:flag #123456')
+    const swappedColour = rewriteElementColor(recoloured, 2, '#abcdef')
+    expect(swappedColour.split('\n')[1]).toBe('  milestone "Kick-off" label:"M1" date:"10 Jan" done icon:flag #abcdef')
+    const swappedFlag = toggleElementFlag(swappedColour, 2, 'risk', ['done', 'current', 'late'])
+    expect(swappedFlag.split('\n')[1]).toBe('  milestone "Kick-off" label:"M1" date:"10 Jan" icon:flag #abcdef risk')
+    expect(readElementFields(swappedFlag, 2, describeTemplate('timeline:milestones'))).toMatchObject({ color: '#abcdef', flags: ['risk'] })
+    const removedColour = rewriteElementColor(swappedFlag, 2, 'transparent')
+    const removedFlag = toggleElementFlag(removedColour, 2, 'risk', ['done', 'current', 'late'])
+    expect(removedFlag.split('\n')[1]).toBe('  milestone "Kick-off" label:"M1" date:"10 Jan" icon:flag')
   })
 })
 
