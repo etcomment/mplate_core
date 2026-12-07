@@ -225,7 +225,7 @@ Example:
 Stacked milestone cards above a horizontal time axis with an upward Y arrow, like a histogram of deliverables per period. Defaults to all 12 months and supports uniform (`sizing fixed`) or adaptive (`sizing auto`) card heights.
 
 - Header: `@timeline style:milestones` (aliases: @milestones, @jalons, @milestone-chart)
-- Elements: 1 to 30 (best with 3 to 12)
+- Elements: 1 to unlimited (best with 3 to 12)
 - Good for: milestone roadmap; delivery schedule by month; release train overview
 
 Element lines:

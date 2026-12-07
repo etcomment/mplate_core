@@ -105,7 +105,8 @@ function runList(io: CliIo, options: Record<string, string | boolean>): number {
   }
   for (const card of cards) {
     const header = `${card.id}${card.isDefaultStyle ? ' (default)' : ''}`
-    io.stdout(`${header.padEnd(30)} ${card.items.min}-${String(card.items.max).padEnd(4)} ${card.name}\n`)
+    const maxLabel = card.items.max === Infinity ? '∞' : String(card.items.max)
+    io.stdout(`${header.padEnd(30)} ${card.items.min}-${maxLabel.padEnd(4)} ${card.name}\n`)
   }
   return 0
 }

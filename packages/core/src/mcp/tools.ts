@@ -118,7 +118,7 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Lists available infographic templates (family:style) with what each is good for and how many elements it accepts.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     run: async () => {
-      const lines = listTemplates().map((card) => `- ${card.id}${card.isDefaultStyle ? ' (default for @' + card.family + ')' : ''}: ${card.name}. ${card.description} Elements: ${card.items.min}-${card.items.max}. Good for: ${card.useCases.join(', ')}.`)
+      const lines = listTemplates().map((card) => `- ${card.id}${card.isDefaultStyle ? ' (default for @' + card.family + ')' : ''}: ${card.name}. ${card.description} Elements: ${card.items.min}-${card.items.max === Infinity ? '∞' : card.items.max}. Good for: ${card.useCases.join(', ')}.`)
       return { content: [text(lines.join('\n'))] }
     },
   },

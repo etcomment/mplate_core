@@ -24,7 +24,7 @@ ${listTemplates().length} templates in ${new Set(listTemplates().map((card) => c
 
 | Template | Elements | Good for |
 | --- | --- | --- |
-${listTemplates().map((card) => `| \`${card.id}\` | ${card.items.min}–${card.items.max} | ${card.useCases.join(', ')} |`).join('\n')}
+${listTemplates().map((card) => `| \`${card.id}\` | ${card.items.min}–${card.items.max === Infinity ? '∞' : card.items.max} | ${card.useCases.join(', ')} |`).join('\n')}
 
 `
 writeFileSync(new URL('../../../docs/templates.md', import.meta.url), header + sections.join('\n'))

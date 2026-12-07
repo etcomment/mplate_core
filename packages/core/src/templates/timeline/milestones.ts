@@ -137,6 +137,7 @@ interface CardMetrics {
   badgeWidth: number
   badgeHeight: number
   metaSize: number
+  baseBadgeHeight: number
   iconSize: number
   iconX?: number
   dateOnOwnLine: boolean
@@ -159,19 +160,24 @@ function measureCard(canvas: Canvas, item: Item, cardWidth: number): CardMetrics
   const innerLeft = padX + accentOffset
   const innerWidth = Math.max(20, cardWidth - innerLeft - padX)
   const metaSize = isDense ? 9 : isCompact ? 10 : 11
-  const badgeHeight = isDense ? 15 : isCompact ? 16 : 18
+  const baseBadgeHeight = isDense ? 15 : isCompact ? 16 : 18
   const iconSize = isDense ? 12 : isCompact ? 13 : 14
   const iconSpace = item.icon ? iconSize + 4 : 0
   const maxBadgeWidth = Math.max(16, innerWidth - iconSpace)
+  const badgePadX = isDense || isCompact ? 8 : 12
   const badgeWidth = item.label
-    ? Math.min(maxBadgeWidth, isDense ? innerWidth : innerWidth * 0.48, Math.max(20, measureText(item.label, metaSize, 700) + (isDense || isCompact ? 6 : 12)))
+    ? Math.min(maxBadgeWidth, Math.max(20, measureText(item.label, metaSize, 700) + badgePadX))
     : 0
+  const labelBox = item.label
+    ? canvas.measure({ text: item.label, x: 0, y: 0, width: Math.max(8, badgeWidth - 6), size: metaSize, minSize: 7, weight: 800 })
+    : { width: 0, height: 0 }
+  const badgeHeight = item.label ? Math.max(baseBadgeHeight, labelBox.height + 4) : baseBadgeHeight
   let cursor = badgeWidth > 0 ? badgeWidth + (isDense || isCompact ? 4 : 6) : 0
   const iconX = item.icon ? cursor + iconSize / 2 : undefined
   if (item.icon) cursor += iconSize + 4
   const dateWidth = item.date ? measureText(item.date, metaSize, 600) : 0
   const hasTopRow = Boolean(item.label || item.icon || item.date)
-  const dateOnOwnLine = Boolean(item.date && (badgeWidth > 0 || item.icon) && (isDense || innerWidth - cursor < Math.min(dateWidth + 4, 38)))
+  const dateOnOwnLine = Boolean(item.date && (badgeWidth > 0 || item.icon) && (isDense || badgeHeight > baseBadgeHeight || innerWidth - cursor < dateWidth + 4))
   const dateRowHeight = isDense ? 13 : 14
   const metaHeight = hasTopRow ? (dateOnOwnLine ? badgeHeight + dateRowHeight + 2 : badgeHeight) + 3 : 0
   const titleSize = isDense ? 10 : isCompact ? 11.5 : 14
@@ -194,6 +200,7 @@ function measureCard(canvas: Canvas, item: Item, cardWidth: number): CardMetrics
     badgeWidth,
     badgeHeight,
     metaSize,
+    baseBadgeHeight,
     iconSize,
     ...(iconX !== undefined ? { iconX } : {}),
     dateOnOwnLine,
@@ -217,7 +224,7 @@ export const timelineMilestones: TemplateDefinition = {
     name: 'Milestone stack',
     description: 'Stacked milestone cards above a horizontal time axis with an upward Y arrow, like a histogram of deliverables per period. Defaults to all 12 months and supports uniform (`sizing fixed`) or adaptive (`sizing auto`) card heights.',
     useCases: ['milestone roadmap', 'delivery schedule by month', 'release train overview'],
-    items: { min: 1, max: 30, recommended: [3, 12] },
+    items: { min: 1, max: Infinity, recommended: [3, 12] },
     defaultWidth: 1600,
     elements: [{
       keyword: 'milestone',
@@ -267,7 +274,8 @@ export const timelineMilestones: TemplateDefinition = {
         for (const entry of column) entry.metrics.height = maxCardHeight
       }
     }
-    const cardGap = periods.length > 8 ? 6 : 8
+    const maxInColumn = Math.max(0, ...columns.map((column) => column.length))
+    const cardGap = maxInColumn >= 8 ? 5 : periods.length > 8 ? 6 : 8
     const stackHeights = columns.map((column) => column.reduce((sum, entry) => sum + entry.metrics.height + cardGap, 0) - (column.length > 0 ? cardGap : 0))
     const maxStackHeight = Math.max(160, ...stackHeights)
     const topHeadroom = 34
@@ -318,10 +326,10 @@ export const timelineMilestones: TemplateDefinition = {
           canvas.rect({ x, y: cardTop, width: metrics.accentWidth, height: metrics.height }, { rx: 2, fill: color })
           const innerX = x + metrics.innerLeft
           const rowTop = cardTop + metrics.padY
-          const iconCenterY = rowTop + metrics.badgeHeight / 2
+          const iconCenterY = rowTop + metrics.baseBadgeHeight / 2
           if (item.label) {
             canvas.rect({ x: innerX, y: rowTop, width: metrics.badgeWidth, height: metrics.badgeHeight }, { rx: 4, fill: color })
-            canvas.text({ text: item.label, x: innerX + 2, y: rowTop, width: Math.max(8, metrics.badgeWidth - 4), height: metrics.badgeHeight, size: metrics.metaSize, minSize: 7, weight: 800, align: 'middle', valign: 'middle', maxLines: 1, color: canvas.theme.textOn(color), font: 'heading' })
+            canvas.text({ text: item.label, x: innerX + 3, y: rowTop, width: Math.max(8, metrics.badgeWidth - 6), height: metrics.badgeHeight, size: metrics.metaSize, minSize: 7, weight: 800, align: 'middle', valign: 'middle', color: canvas.theme.textOn(color), font: 'heading' })
           }
           if (item.icon && metrics.iconX !== undefined) {
             canvas.icon(item.icon, innerX + metrics.iconX, iconCenterY, metrics.iconSize, canvas.theme.ink(color, fill))

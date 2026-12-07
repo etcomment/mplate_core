@@ -17,13 +17,14 @@ function describeElement(spec: ElementSpec, indent: string = ''): string[] {
 
 export function formatCard(card: IdentityCard): string {
   const header = card.isDefaultStyle ? `@${card.family}  or  @${card.family} style:${card.style}` : `@${card.family} style:${card.style}`
+  const maxLabel = card.items.max === Infinity ? 'unlimited' : String(card.items.max)
   const lines = [
     `## ${card.name} — \`${card.id}\``,
     '',
     card.description,
     '',
     `- Header: \`${header}\`${card.aliases.length > 0 ? ` (aliases: ${card.aliases.map((alias) => `@${alias}`).join(', ')})` : ''}`,
-    `- Elements: ${card.items.min} to ${card.items.max} (best with ${card.items.recommended[0]} to ${card.items.recommended[1]})`,
+    `- Elements: ${card.items.min} to ${maxLabel} (best with ${card.items.recommended[0]} to ${card.items.recommended[1]})`,
     `- Good for: ${card.useCases.join('; ')}`,
     '',
     'Element lines:',

@@ -176,6 +176,22 @@ describe('render', () => {
     expect(autoFrench.svg).toContain('>Août<')
     expect(autoFrench.svg).toContain('stroke-width="2.2"')
     expect(autoFrench.svg).toContain('stroke-dasharray="4 4"')
+
+    const longLabel = render(`@timeline style:milestones
+  milestone "Long code check" label:"LOT1-ARCH-2027-V2" date:"10 Jan" icon:flag`)
+    expect(longLabel.ok).toBe(true)
+    expect(longLabel.diagnostics).toEqual([])
+    expect(longLabel.svg.replace(/<[^>]+>/g, '').replace(/\s+/g, '')).toContain('LOT1-ARCH-2027-V2')
+    expect(longLabel.layout.textBoxes.find((box) => box.text === 'LOT1-ARCH-2027-V2')?.isTruncated).toBe(false)
+    expect(longLabel.svg).not.toContain('…')
+
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    const eightyMilestones = Array.from({ length: 80 }, (_, index) => `  milestone "Item ${index + 1}" label:"J${index + 1}" date:"10 ${months[index % 12]}"`).join('\n')
+    const largeRender = render(`@timeline style:milestones\n${eightyMilestones}`)
+    expect(largeRender.ok).toBe(true)
+    expect(largeRender.diagnostics).toEqual([])
+    expect(largeRender.svg).toContain('data-mplate-id="milestone-0"')
+    expect(largeRender.svg).toContain('data-mplate-id="milestone-79"')
   })
 })
 
